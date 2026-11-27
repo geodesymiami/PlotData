@@ -222,6 +222,8 @@ def get_output_filename(metadata, template, direction=None, today=None):
     RELORB2 = "{:03d}".format(int(metadata['relative_orbit_second']))
 
     method_str = metadata.get('post_processing_method', 'MintPy').lower()
+    if method_str == 'mintpy' and metadata.get('post_processing_looks'):
+        method_str = f"mintpy-{metadata['post_processing_looks']}"
 
 
     DATE1 = datetime.strptime(metadata['first_date'], '%Y-%m-%d').strftime('%Y%m%d')
