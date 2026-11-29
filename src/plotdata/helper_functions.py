@@ -222,8 +222,8 @@ def get_output_filename(metadata, template, direction=None, today=None):
     RELORB2 = "{:03d}".format(int(metadata['relative_orbit_second']))
 
     method_str = metadata.get('post_processing_method', 'MintPy').lower()
-    if method_str == 'mintpy' and metadata.get('post_processing_looks'):
-        method_str = f"mintpy-{metadata['post_processing_looks']}"
+    if method_str in ('mintpy', 'miaplpy') and metadata.get('post_processing_looks'):
+        method_str = f"{method_str}_{metadata['post_processing_looks']}"
 
 
     DATE1 = datetime.strptime(metadata['first_date'], '%Y-%m-%d').strftime('%Y%m%d')
@@ -235,9 +235,9 @@ def get_output_filename(metadata, template, direction=None, today=None):
         DATE2 = 'XXXXXXXX'
 
     if direction:
-        outName = f'{SAT}_{direction}_{RELORB}_{RELORB2}_{method_str}_{DATE1}_{DATE2}.he5'
+        outName = f'{SAT}_{direction}_{RELORB}_{RELORB2}_{method_str}_{DATE1}-{DATE2}.he5'
     else:
-        outName = f'{SAT}_{RELORB}_{RELORB2}_{method_str}_{DATE1}_{DATE2}.he5'
+        outName = f'{SAT}_{RELORB}_{RELORB2}_{method_str}_{DATE1}-{DATE2}.he5'
 
     fbase, fext = os.path.splitext(outName)
     polygon_str =  metadata.get('data_footprint')

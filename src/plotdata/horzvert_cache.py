@@ -11,7 +11,7 @@ from plotdata.fault_transect.cache import cache_is_fresh
 # mintpy / miaplpy, with optional suffix (date span and/or custom addition).
 _PROC_DIR_RE = re.compile(r'^(mintpy|miaplpy)(_.*)?$')
 # Trailing YYYYMM or YYYYMMDD span on a processing-method dir name.
-_PROC_SPAN_RE = re.compile(r'_(\d{6}|\d{8})_(\d{6}|\d{8})$')
+_PROC_SPAN_RE = re.compile(r'_(\d{6}|\d{8})-(\d{6}|\d{8})$')
 
 
 def hvparams_path(vert_path):
@@ -110,7 +110,7 @@ def infer_output_subdir(file_path):
 def processing_dir_span(name):
     """Comparable period length for a processing-method dir (months or days).
 
-    Uses a trailing _YYYYMM_YYYYMM or _YYYYMMDD_YYYYMMDD if present.
+    Uses a trailing _YYYYMM-YYYYMM or _YYYYMMDD-YYYYMMDD if present.
     Bare mintpy/miaplpy (no dates) → 0.
     """
     match = _PROC_SPAN_RE.search(name or '')

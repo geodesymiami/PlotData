@@ -151,39 +151,39 @@ class TestHorzvertCache(unittest.TestCase):
         )
 
     def test_infer_output_subdir_keeps_dated_name(self):
-        path = 'EtnaSenA44/miaplpy_202001_202412/network_delaunay_4/S1.he5'
-        self.assertEqual(infer_output_subdir(path), 'miaplpy_202001_202412')
+        path = 'EtnaSenA44/miaplpy_202001-202412/network_delaunay_4/S1.he5'
+        self.assertEqual(infer_output_subdir(path), 'miaplpy_202001-202412')
         self.assertEqual(infer_output_subdir('ChilesSenD142/mintpy/geo.he5'), 'mintpy')
 
     def test_infer_output_subdir_keeps_custom_addition(self):
         path = (
-            'MyvatnSenA45/miaplpy_noWetSnowHverfjall_201505_202606/'
+            'MyvatnSenA45/miaplpy_noWetSnowHverfjall_201505-202606/'
             'network_delaunay_4/S1.he5'
         )
         self.assertEqual(
             infer_output_subdir(path),
-            'miaplpy_noWetSnowHverfjall_201505_202606',
+            'miaplpy_noWetSnowHverfjall_201505-202606',
         )
 
     def test_first_output_subdir_uses_first_arg(self):
-        a = 'EtnaSenA44/miaplpy_202001_202412/network_delaunay_4/a.he5'
-        b = 'EtnaSenD124/miaplpy_202001_202410/network_delaunay_4/b.he5'
-        self.assertEqual(first_output_subdir([a, b]), 'miaplpy_202001_202412')
-        self.assertEqual(first_output_subdir([b, a]), 'miaplpy_202001_202410')
+        a = 'EtnaSenA44/miaplpy_202001-202412/network_delaunay_4/a.he5'
+        b = 'EtnaSenD124/miaplpy_202001-202410/network_delaunay_4/b.he5'
+        self.assertEqual(first_output_subdir([a, b]), 'miaplpy_202001-202412')
+        self.assertEqual(first_output_subdir([b, a]), 'miaplpy_202001-202410')
         custom = (
-            'MyvatnSenA45/miaplpy_noWetSnowHverfjall_201505_202606/a.he5'
+            'MyvatnSenA45/miaplpy_noWetSnowHverfjall_201505-202606/a.he5'
         )
-        other = 'MyvatnSenD9/miaplpy_201505_202606/b.he5'
+        other = 'MyvatnSenD9/miaplpy_201505-202606/b.he5'
         self.assertEqual(
             first_output_subdir([custom, other]),
-            'miaplpy_noWetSnowHverfjall_201505_202606',
+            'miaplpy_noWetSnowHverfjall_201505-202606',
         )
         self.assertGreater(
-            processing_dir_span('miaplpy_202001_202412'),
-            processing_dir_span('miaplpy_202001_202410'),
+            processing_dir_span('miaplpy_202001-202412'),
+            processing_dir_span('miaplpy_202001-202410'),
         )
         self.assertGreater(
-            processing_dir_span('miaplpy_noWetSnowHverfjall_201505_202606'),
+            processing_dir_span('miaplpy_noWetSnowHverfjall_201505-202606'),
             0,
         )
 
